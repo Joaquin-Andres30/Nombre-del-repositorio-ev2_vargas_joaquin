@@ -1,0 +1,265 @@
+:root {
+  --color-primario: #0d6efd;   /* azul institucional */
+  --color-secundario: #198754; /* verde */
+  --color-acento: #ffc107;     /* amarillo */
+}
+
+html, body {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+/* Accesibilidad: enlace "Saltar al contenido" */
+.visually-hidden-focusable:active,
+.visually-hidden-focusable:focus {
+  position: static !important;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+}
+
+/* Imágenes en tarjetas */
+.card img {
+  object-fit: cover;
+  height: 180px;
+}
+
+/* Enfoque accesible */
+footer a:focus,
+.nav-link:focus,
+.btn:focus {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Tarjetas con efecto hover */
+.card {
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Tipografía */
+h1, h2, h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  color: var(--color-primario);
+}
+p, li {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #212529;
+}
+
+/* Botones */
+.btn {
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn:hover {
+  transform: scale(1.03);
+}
+.bg-primary {
+  background-color: var(--color-primario) !important;
+}
+.btn-success {
+  background-color: var(--color-secundario);
+  border-color: var(--color-secundario);
+}
+
+/* Espaciados */
+section {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+/* Navegación */
+.nav-link {
+  font-weight: 500;
+  color: #212529;
+}
+.nav-link:hover {
+  color: var(--color-primario);
+}
+
+/* Hero: marco gris */
+.hero-marco {
+  padding: 16px;
+  background-color: #f2f2f2;
+  border: 1px solid #d0d0d0;
+  border-radius: 12px;
+}
+
+/* Hero: fondo con imagen */
+.hero-fondo {
+  position: relative;
+  min-height: 380px;
+  background-image: url("assets/img/imagen-representativa-cholchol"); /* asegúrate de la extensión correcta */
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+  overflow: hidden;
+  }
+
+/* Overlay para mejorar legibilidad */
+.hero-fondo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.20); /* ajusta opacidad según necesidad */
+  z-index: 0;
+}
+
+/* Contenido del hero */
+.hero-contenido {
+  position: relative;
+  z-index: 1;
+  padding: 60px 20px;
+}
+.hero-contenido h1,
+.hero-contenido p {
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+.hero-contenido .btn {
+  font-weight: 600;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* Responsivo */
+@media (min-width: 992px) {
+  .hero-fondo {
+    min-height: 460px;
+  }
+  .hero-contenido {
+    padding: 90px 40px;
+  }
+}
+.hero-fondo {
+  position: relative;
+  min-height: 380px;
+  background-image: url("assets/img/imagen-representativa-cholchol"); /* usa la extensión real */
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.hero-fondo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.20); /* overlay más claro */
+  z-index: 0;
+}
+
+.hero-contenido {
+  position: relative;
+  z-index: 1;
+  padding: 60px 20px;
+}
+.hero-contenido h1,
+.hero-contenido p {
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+
+
+.hero-img {
+  width: 95%;
+  height: 600px; /* ajusta según necesidad */
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  max-width: 600px;
+}
+
+.hero-overlay h1,
+.hero-overlay p {
+  text-shadow: 0 2px 6px rgba(0,0,0,0.6); /* mejora legibilidad sobre la imagen */
+}
+
+.hero-img {
+  display: block;       /* convierte la imagen en bloque */
+  margin: 0 auto;       /* centra horizontalmente */
+  max-width: 100%;      /* evita que se desborde */
+  height: auto;         /* mantiene proporción */
+}
+.hero-img {
+  display: block;
+  margin: 0 auto;       /* centra la imagen */
+  width: 98%;          /* ocupa todo el ancho disponible */
+  max-height: 280px;    /* ajusta la altura máxima */
+  object-fit: cover;    /* recorta proporcionalmente si es necesario */
+}
+.hero-overlay h1,
+.hero-overlay p {
+  color: #fff;              /* texto blanco */
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5); /* sombra para mejor legibilidad */
+}
+.hero-img {
+  display: block;
+  margin: 0 auto;          /* centra la imagen */
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border: 6px solid #40E0D0; /* borde verdecito (turquesa/verde celeste) */
+  border-radius: 12px;       /* esquinas redondeadas opcionales */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* sombra suave para resaltar */
+}
+.hero-fondo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(255, 255, 255); /* aquí está el overlay azul/oscuro */
+  z-index: 0;
+}
+/* Contenedor con fondo verde turquesa */
+.nav-elegante {
+  background-color: #40E0D0; /* turquesa */
+  border-radius: 8px;        /* esquinas suaves */
+  padding: 10px 20px;
+}
+
+/* Links del menú */
+.nav-elegante .nav-link {
+  color: #fff;               /* texto blanco */
+  font-weight: 500;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Efecto al pasar el mouse */
+.nav-elegante .nav-link:hover {
+  transform: scale(1.2);     /* agranda las palabras */
+  color: #212529;            /* cambia a gris oscuro elegante */
+}
+
+/* Efecto al estar activo */
+.nav-elegante .nav-link.active {
+  font-weight: 700;
+  text-decoration: underline;
+}
+h1 {
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
+}
+:focus {
+  outline: 3px solid #40E0D0;
+  outline-offset: 2px;
+}
+:focus {
+  outline: 3px solid #40E0D0; /* turquesa */
+  outline-offset: 2px;
+}
